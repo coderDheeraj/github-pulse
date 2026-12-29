@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# raw downloads are big, they can be re-fetched any time
+data/raw/
+
+# local db, rebuild it with `python -m pipeline.run all`
+data/warehouse.duckdb
+data/warehouse.duckdb.wal
+
+.streamlit/
