@@ -53,6 +53,31 @@ marts rebuilt, all checks passed.
 
 Tests: `pytest` (8 tests, the warehouse ones read `data/warehouse.duckdb`).
 
+## Deploying to Streamlit Community Cloud
+
+The app entry point is `dashboard/app.py`, and dependencies are listed in
+`requirements.txt`. The dashboard reads `data/warehouse.duckdb` at startup; it
+does not create or refresh the warehouse itself. Since the database is ignored
+by Git, generate it locally and explicitly add it to the repository before
+deploying:
+
+```bat
+python -m pipeline.run all
+git add -f data/warehouse.duckdb
+git commit -m "Add dashboard warehouse"
+git push
+```
+
+Then create an app in [Streamlit Community Cloud](https://share.streamlit.io/),
+select this repository and branch, and set **Main file path** to
+`dashboard/app.py`. Streamlit installs the dependencies from
+`requirements.txt` during deployment.
+
+This deploys the warehouse as a snapshot. Streamlit Community Cloud's local
+filesystem is not persistent, so rerunning the pipeline in the deployed app
+will not provide durable updates. To refresh the dashboard, rebuild the
+warehouse and push the updated database to the repository.
+
 ## Tables
 
 | table | what |
