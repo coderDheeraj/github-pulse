@@ -9,6 +9,17 @@ I built it because I wanted at least one project where the source is a real
 feed and not a CSV someone handed me, and GH Archive is ideal for that: one
 file = one UTC hour, so any hour can be replayed by just asking for it again.
 
+## Dashboard
+
+[Live dashboard](https://app-pulse-te83rgfrtr5case82t74ve.streamlit.app/)
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/dashboard-overview.jpg" alt="GitHub Pulse overview with event totals and active actors" /></td>
+    <td><img src="docs/screenshots/dashboard-details.jpg" alt="GitHub Pulse event mix and busiest repositories" /></td>
+  </tr>
+</table>
+
 ## How it works
 
 ```
